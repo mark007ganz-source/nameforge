@@ -1,0 +1,52 @@
+import ast
+src=open("build.py",encoding="utf-8").read()
+import re
+EN=dict(zip("""หน้าแรก|ฟอนต์|สัญลักษณ์|ล่องหน|ตั้งค่า|ข้ามไปเนื้อหา|ข้อกำหนดการใช้งาน|เกี่ยวกับเรา|นโยบายความเป็นส่วนตัว|เกี่ยวกับ NAMEFORGE|ชื่อ Free Fire|ชื่อ RoV|ชื่อ Roblox|ชื่อ PUBG|พิมพ์ชื่อที่คุณต้องการ...|ชื่อของคุณ|ล้าง|สุ่มชื่อ|คัดลอกทั้งหมด|แชร์เว็บ|ดูเพิ่ม|ล่าสุด|คัดลอก|ทดลอง|รายการโปรด|แตะที่ชื่อเพื่อคัดลอก แตะ ☆ เพื่อเก็บไว้บนสุด|คัดลอกแล้ว|กรุณากรอกชื่อก่อน|ไม่มีรายการให้คัดลอก|คัดลอกไม่สำเร็จ กรุณากดค้างที่ข้อความเพื่อคัดลอกเอง|ลบแล้ว|ยังไม่ได้เลือกสัญลักษณ์|คัดลอกที่เลือก|ไม่พบสัญลักษณ์|ไม่พบสไตล์ ลองคำค้นอื่นหรือเลือก All|เลือกหลายตัว|ค้นหา เช่น หัวใจ, crown|ภาษา|ธีม|อัตโนมัติตามเครื่อง|มืด|สว่าง|ลบประวัติและรายการโปรด|อักษรล่องหน|คำถามที่พบบ่อย (FAQ)|โฆษณา""".split("|"),
+"""Home|Fonts|Symbols|Invisible|Settings|Skip to content|Terms of Service|About us|Privacy Policy|About NAMEFORGE|Free Fire names|RoV names|Roblox names|PUBG names|Type your name...|Your name|Clear|Random name|Copy all|Share site|Show more|Recent|Copy|Try|Favorite|Tap a name to copy. Tap ☆ to pin it on top.|Copied|Enter a name first|Nothing to copy|Copy failed. Long-press the text to copy it.|Deleted|No symbols selected|Copy selected|No symbols found|No styles found. Try another search or All.|Select multiple|Search, e.g. heart, crown|Language|Theme|Match device|Dark|Light|Delete history and favorites|Invisible text|FAQ|Advertisement""".split("|")))
+EN.update({
+"สร้างชื่อเกมสุดพิเศษด้วยตัวอักษรและสัญลักษณ์ที่คุณเลือก คัดลอกได้ทันที":"Build a unique gamer name with fancy letters and symbols. Copy instantly.",
+"ฟอนต์เท่ๆ สำหรับโปรไฟล์และชื่อเกม":"Cool fonts for profiles and game names",
+"สำหรับเว้นวรรคชื่อเกม รวมถึงอักษรล่องหน Free Fire":"Blank characters for spacing game names, including Free Fire",
+"แตะเพื่อคัดลอก หรือเลือกหลายตัวพร้อมกัน":"Tap to copy, or select several",
+"สร้างตัวอักษรที่มองไม่เห็นสำหรับการเว้นวรรคและทดลองใช้งานในชื่อเกม":"Invisible characters for spacing and testing in game names",
+"ช่องทดลองวาง (ตัวอักษรอยู่ระหว่างวงเล็บ)":"Test box (the character sits between the brackets)",
+"การรองรับขึ้นอยู่กับเกมและเวอร์ชัน ไม่รับประกันว่าใช้ได้กับทุกเกม":"Support depends on the game and version. Not guaranteed to work everywhere.",
+"U+200B Zero Width Space ไม่มีความกว้าง":"U+200B Zero Width Space, no width",
+"U+2800 Braille Blank ช่องว่างหนึ่งช่อง":"U+2800 Braille Blank, one space",
+"U+3164 Hangul Filler 3 ตัว ช่องว่างกว้าง":"3 × U+3164 Hangul Filler, wide space",
+"เว็บไซต์เครื่องมืออิสระ":"Independent tool",
+"© 2026 NAMEFORGE. เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง":"© 2026 NAMEFORGE. An independent tool, not affiliated with any game or developer mentioned.",
+"พิมพ์ชื่อแล้วเลือกแบบที่ชอบ การรองรับขึ้นอยู่กับเกม":"Type a name and pick a style. Support depends on the game."})
+for g in ["Free Fire","RoV","Roblox","PUBG Mobile"]: EN[f"สร้างชื่อ {g}"]=f"{g} name maker"
+def tr(key,head,body):
+    m=re.search(r'\("('+re.escape(key)+r'[^"]*)","([^"]*)"\)',src)
+    assert m,key; EN[m[1]]=head; EN[m[2]]=body
+for row in """ตัวอักษรพิเศษคืออะไร|What are special characters?|Unicode characters that look different from normal letters, so you can paste them like any text. Thai letters have no such variants and stay as typed.
+ทำไมบางเกม|Why do some games reject them?|Each game has its own allowed characters and fonts. Try a simpler style.
+อักษรล่องหนทำงาน|How does invisible text work?|These are real characters with no visible shape. U+3164 and U+2800 usually take up width; U+200B has none and is often removed.
+วิธีใช้อักษรพิเศษใน Free Fire|Using special names in Free Fire|Copy a name, edit your profile name in game and paste it. A rename may cost a card or diamonds, so check the preview.
+วิธีเลือกสัญลักษณ์|Choosing symbols for RoV|Use one pair at most and keep the name readable.
+วิธีใช้ตัวอักษรพิเศษใน Roblox|Special text in Roblox|Usernames allow only English letters, numbers and one underscore. Display names still filter many special characters.
+วิธีสร้างชื่อเกม|How to make a cool name|Start with a short word, pick one style and add few symbols.
+ต้องสมัครสมาชิก|Do I need an account?|No. It is free to use.
+ชื่อที่พิมพ์ถูกเก็บ|Are names stored?|Copy history stays on your device only. Delete it in Settings.
+คัดลอกแล้วเป็นสี่เหลี่ยม|I see boxes. Why?|Your device or game lacks that character. Pick another style.
+ใช้เป็นชื่อล่องหน|Can my whole name be invisible?|Many games do not allow empty names.
+เลือกสไตล์ให้อ่านง่าย|Keep it readable|Bold and Sans read best. Screen readers may misread fancy letters.
+ควรเลือกตัวไหน|Which one should I use?|Try U+3164 first, then U+2800. U+200B is for hidden insertion.
+ใช้สัญลักษณ์ชื่อแคลน|Clan tags|Agree on one frame for all members and test it in game first.
+แนวชื่อ Free Fire|Free Fire name ideas|Hunter-style words such as SHADOW or VENOM suit these frames. Symbols use up name length.
+ไอเดียตั้งชื่อ RoV|RoV name ideas|Base it on your role, such as MageLuna, and add a frame.
+แนวชื่อ Roblox|Roblox name ideas|For usernames combine English words, such as PixelFox_07.
+วิธีใช้ชื่อใน PUBG|Using a name in PUBG Mobile|Renaming generally uses a rename card. Check every character before confirming.
+ชื่อสำหรับเล่นเป็นทีม|Team names|Use a short team tag followed by your role.
+เครื่องมือนี้ทำอะไร|What it does|NAMEFORGE makes names with Unicode characters and symbols in your browser.
+ข้อจำกัด|Limits|We cannot guarantee any game will accept a name.
+ข้อความที่คุณพิมพ์|What you type|Processed on your device. History, favorites and settings stay in this browser. Delete them in Settings.
+ข้อมูลทางเทคนิค|Technical data|The host may log IP address and browser details.
+โฆษณาและคุกกี้|Ads and cookies|There are no ads or tracking cookies now. If AdSense is added, this page will be updated and consent requested as required.
+การใช้งาน|Use|Free to use. Do not impersonate, harass or evade game rules.
+ความรับผิด|Liability|Provided as is. Check game rules yourself; we are not liable for rejected names or account actions.
+เครื่องหมายการค้า|Trademarks|Game names belong to their owners. This is not an official site.""".split("\n"):
+    tr(*row.split("|"))
+EN["ค้นหาสไตล์ เช่น gothic, ดาว"]="Search styles, e.g. gothic"
