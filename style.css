@@ -1,0 +1,26 @@
+:root{--bg:#070d1c;--card:#0e172e;--line:#223154;--ink:#fff;--mute:#aab6cf;--acc:#7cc4ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Thai","Leelawadee UI",Thonburi,system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{max-width:960px;margin:auto;padding:16px}a{color:var(--acc)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);text-decoration:none;font-weight:800;font-size:1.2rem}.logo b{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{padding:8px 0;text-decoration:none}
+#nav{display:none;width:100%;flex-direction:column}#nav.open{display:flex}
+.hero{padding:24px 0 8px}h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.2;margin:0}.hero p{color:var(--mute);max-width:60ch}
+button,input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}.primary,[aria-pressed=true]{background:#1e5fbf;border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input:not([type=checkbox]){width:100%}.field{display:flex;gap:8px}#name{font-size:1.3rem;min-height:60px;min-width:0}
+small,.note{color:var(--mute);display:block}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+li,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:0}
+li span,.row span{min-width:0}li strong{display:block;font-size:1.2rem;font-weight:500}li small{font-size:.8rem}li button,.row button{flex:none}
+#inv{display:grid;gap:10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}#grid button{font-size:1.4rem;padding:6px}
+.check{display:inline-flex;gap:8px;min-height:46px;align-items:center;margin-right:12px}
+.ad{min-height:120px;margin:40px 0;border:1px dashed var(--line);text-align:center;color:var(--mute);font-size:.8rem}
+.prose{max-width:70ch}h2{line-height:1.4;margin-top:32px}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer}
+footer{border-top:1px solid var(--line)}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:400px;margin:auto;background:#fff;color:#07102a;padding:12px;border-radius:10px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px}
+@media(min-width:720px){#menu{display:none}#nav{display:flex;width:auto;flex-direction:row}ul{grid-template-columns:repeat(2,minmax(0,1fr))}#inv{grid-template-columns:repeat(3,1fr)}}
