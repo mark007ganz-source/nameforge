@@ -1,12 +1,12 @@
-:root{--bg:#0b1326;--card:#172340;--line:#2a3a63;--ink:#f4f7ff;--mute:#a9b6d3;--acc:#7cc4ff}
-:root[data-theme=light]{--bg:#f3f6fc;--card:#fff;--line:#d5deef;--ink:#101a33;--mute:#566382;--acc:#1557b0}
+:root{--bg:#000;--card:#111;--line:#333;--ink:#fff;--mute:#a3a3a3;--acc:#fff}
+:root[data-theme=light]{--bg:#fff;--card:#f5f5f5;--line:#d4d4d4;--ink:#000;--mute:#555;--acc:#000}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;padding-bottom:72px;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans Thai","Leelawadee UI",Thonburi,system-ui,sans-serif;overflow-wrap:anywhere}
 header,main,footer{max-width:760px;margin:auto;padding:10px 12px}a{color:var(--acc)}
-.logo{color:var(--ink);text-decoration:none;font-weight:800}.logo b{color:var(--acc)}
+.logo{color:var(--ink);text-decoration:none;font-weight:800}.logo{display:inline-flex;align-items:center;gap:6px}.logo i{width:32px;height:32px;background:var(--ink);-webkit-mask:url(/icons/mark.svg) center/contain no-repeat;mask:url(/icons/mark.svg) center/contain no-repeat}
 h1{font-size:1.25rem;line-height:1.35;margin:0}.hero p{margin:2px 0 8px;color:var(--mute);font-size:.85rem}h2{font-size:1.1rem;margin:20px 0 8px}
 button,input,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:40px;padding:6px 12px}
-button{cursor:pointer}.primary,[aria-pressed=true]{background:#1e5fbf;border-color:#1e5fbf;color:#fff}
+button{cursor:pointer}.primary,[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}input:not([type=checkbox]){width:100%;min-width:0}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}.field{display:flex;gap:6px}#name{font-size:1.1rem;min-height:46px}#clear{flex:none;width:46px}
 .chips{display:flex;gap:6px;overflow-x:auto;align-items:center;margin-top:6px;scrollbar-width:none}.chips>*{flex:none;white-space:nowrap}.chips button{min-height:36px;border-radius:18px}
@@ -14,7 +14,7 @@ button{cursor:pointer}.primary,[aria-pressed=true]{background:#1e5fbf;border-col
 small,.note{color:var(--mute);font-size:.75rem}small{display:block}
 ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 li{position:relative;display:flex}.pick{flex:1;min-width:0;min-height:64px;padding:8px 26px 4px 8px;text-align:left}.pick strong{display:block;font-weight:500;font-size:1rem}
-.fav{position:absolute;right:0;top:0;border:0;background:none;padding:4px 8px;min-height:36px;color:var(--acc)}.done{border-color:#3ddc91;box-shadow:0 0 0 2px #3ddc91}
+.fav{position:absolute;right:0;top:0;border:0;background:none;padding:4px 8px;min-height:36px;color:var(--acc)}.done{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 #more{width:100%}#inv{display:grid;gap:6px}.row,.set{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.row>span:last-child{display:flex;gap:6px;flex:none}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:8px}#grid button{font-size:1.2rem;padding:2px;min-height:48px}
 .check{display:inline-flex;gap:8px;align-items:center;min-height:40px;margin-right:12px}
