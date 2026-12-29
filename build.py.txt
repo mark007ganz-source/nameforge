@@ -3,7 +3,23 @@ SITE=os.environ.get("SITE","https://nameforgeone.vercel.app").rstrip("/")
 NAV=[("/","หน้าแรก"),("/fancy-text/","ฟอนต์"),("/gaming-symbols/","สัญลักษณ์"),("/invisible-text/","ล่องหน"),("/settings/","ตั้งค่า")]
 def w(p,s):
     p="site/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w",encoding="utf-8").write(s)
-def ad(n): return f'<aside class="ad" data-slot="0{n}" aria-label="Advertisement"><span>Advertisement</span></aside>'
+BANNER="""<script>
+  atOptions = {
+    'key' : '1d368955d343e8192aaa3636c5dc201a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/1d368955d343e8192aaa3636c5dc201a"></script>"""
+NATIVE="""<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e349db2a88bfaf29559cdb56de31969f"></script>
+<div id="container-e349db2a88bfaf29559cdb56de31969f"></div>"""
+def ad(n):
+    code={1:BANNER,3:BANNER,4:NATIVE}.get(n,"")
+    cls={1:" banner",3:" banner",4:" native"}.get(n,"")
+    return f'<aside class="ad{cls}" data-slot="0{n}" aria-label="Advertisement"><span>Advertisement</span>{code}</aside>'
+NOADS=("/settings/","/privacy-policy/","/terms/")
 def links(l): return "".join(f'<a href="{u}">{t}</a>' for u,t in l)
 def art(secs): return "".join(f"<details><summary>{h}</summary><p>{p}</p></details>" for h,p in secs)
 def page(path,title,desc,body,faq=()):
@@ -18,7 +34,7 @@ def page(path,title,desc,body,faq=()):
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">
 <meta name="author" content="Mark GanZ, GanZ Labs"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><link rel="icon" type="image/png" href="/icons/icon-180.png"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="stylesheet" href="/style.css"><script src="/en.js" defer></script><script src="/app.js" defer></script>{ld}</head><body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a><header><a class="logo" href="/"><i aria-hidden="true"></i>NAMEFORGE</a></header><nav id="nav">{links(NAV)}</nav>
-<main id="main">{body}{ad(4)}</main><footer><strong>NAMEFORGE</strong><p>Create your identity.</p><nav>{links(NAV+[("/privacy-policy/","Privacy Policy"),("/terms/","ข้อกำหนดการใช้งาน"),("/about/","เกี่ยวกับเรา")])}</nav>
+<main id="main">{body}{"" if path in NOADS else ad(4)}</main><footer><strong>NAMEFORGE</strong><p>Create your identity.</p><nav>{links(NAV+[("/privacy-policy/","Privacy Policy"),("/terms/","ข้อกำหนดการใช้งาน"),("/about/","เกี่ยวกับเรา")])}</nav>
 <nav>{links([("/free-fire-name/","ชื่อ Free Fire"),("/rov-name/","ชื่อ RoV"),("/roblox-name/","ชื่อ Roblox"),("/pubg-name/","ชื่อ PUBG")])}</nav>
 <p>พัฒนาโดย Mark GanZ · <a href="https://github.com/mark007ganz-source/nameforge" rel="noopener">GitHub</a></p><small>© 2026 GanZ Labs (Mark GanZ). เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง</small></footer><div id="toast" role="status" aria-live="polite"></div></body></html>''')
 def tool(cat="All",deco=""):
@@ -48,7 +64,7 @@ page("/gaming-symbols/","สัญลักษณ์พิเศษสำหร�
 for slug,g,deco,secs in [("free-fire","Free Fire","亗,メ,乂,꧁",[FF,("แนวชื่อ Free Fire เท่ๆ","ชื่อสไตล์นักล่า เช่น SHADOW, เสือดำ หรือ VENOM เข้ากับกรอบ 亗 และ メ ได้ดี ช่องชื่อมีความยาวจำกัด สัญลักษณ์จึงกินพื้นที่ชื่อด้วย")]),("rov","RoV","♛,『,★,彡",[ROV,("ไอเดียตั้งชื่อ RoV","อิงตำแหน่งที่เล่น เช่น MageLuna สำหรับเมจ หรือ ป่าไว สำหรับฟาร์มป่า แล้วใส่กรอบ 『 』 ให้ดูเป็นทีม")]),("roblox","Roblox","♡,✿,☆,˚",[RBX,("แนวชื่อ Roblox เท่ๆ","สำหรับ Username ให้ใช้คำอังกฤษผสมกัน เช่น PixelFox_07 ส่วนสไตล์ด้านบนใช้ลองกับข้อความโปรไฟล์")]),("pubg","PUBG Mobile","乛,〆,×,么",[("วิธีใช้ชื่อใน PUBG Mobile","การเปลี่ยนชื่อโดยทั่วไปใช้บัตรเปลี่ยนชื่อ คัดลอกชื่อแล้ววางในช่องเปลี่ยนชื่อ ตรวจว่าทุกตัวแสดงครบก่อนยืนยัน"),("ชื่อสำหรับเล่นเป็นทีม","ใช้แท็กทีมสั้นๆ แล้วตามด้วยหน้าที่ เช่น TH乛Scout เพื่อให้สื่อสารง่ายระหว่างแมตช์")])]:
     page(f"/{slug}-name/",f"ชื่อ {g} เท่ๆ ตัวอักษรพิเศษ {g} | NAMEFORGE",f"สร้างชื่อ {g} พร้อมสัญลักษณ์ที่เข้ากับสไตล์เกม คัดลอกได้ทันที พร้อมคำแนะนำการใช้",hero(f"สร้างชื่อ {g}","พิมพ์ชื่อแล้วเลือกแบบที่ชอบ การรองรับขึ้นอยู่กับเกม")+tool("Gaming",deco)+ad(3)+"<article class='prose'>"+art(secs+[UNSUP])+"</article>")
 for p,t,secs in [("about","เกี่ยวกับ NAMEFORGE",[("เครื่องมือนี้ทำอะไร","NAMEFORGE ช่วยผู้เล่นเกมสร้างชื่อด้วยอักขระ Unicode และสัญลักษณ์ ทำงานในเบราว์เซอร์ ไม่ต้องมีบัญชี"),("ผู้พัฒนา","NAMEFORGE เป็นผลงานของ GanZ Labs องค์กรอิสระที่ดำเนินการโดย Mark GanZ"),("ข้อจำกัด","เราไม่สามารถรับประกันว่าเกมใดจะยอมรับชื่อ เพราะกฎของเกมเปลี่ยนได้")]),
- ("privacy-policy","นโยบายความเป็นส่วนตัว",[("ข้อความที่คุณพิมพ์","ประมวลผลบนอุปกรณ์ของคุณเท่านั้น ประวัติการคัดลอก รายการโปรด และการตั้งค่าเก็บในเบราว์เซอร์นี้ ไม่ส่งออก ลบได้ในหน้าตั้งค่า"),("ข้อมูลทางเทคนิค","ผู้ให้บริการโฮสติ้งอาจบันทึก IP และข้อมูลเบราว์เซอร์ตามปกติ"),("โฆษณาและคุกกี้","ขณะนี้ยังไม่มีโฆษณาหรือคุกกี้ติดตามจากเว็บนี้ หากเพิ่ม Google AdSense จะปรับปรุงหน้านี้และขอความยินยอมตามที่กฎหมายกำหนด")]),
+ ("privacy-policy","นโยบายความเป็นส่วนตัว",[("ข้อความที่คุณพิมพ์","ประมวลผลบนอุปกรณ์ของคุณเท่านั้น ประวัติการคัดลอก รายการโปรด และการตั้งค่าเก็บในเบราว์เซอร์นี้ ไม่ส่งออก ลบได้ในหน้าตั้งค่า"),("ข้อมูลทางเทคนิค","ผู้ให้บริการโฮสติ้งอาจบันทึก IP และข้อมูลเบราว์เซอร์ตามปกติ"),("โฆษณาและคุกกี้","เว็บนี้แสดงโฆษณาจากเครือข่ายโฆษณาภายนอก (bauval.org) ซึ่งอาจใช้คุกกี้และเก็บข้อมูล เช่น IP และข้อมูลเบราว์เซอร์ เพื่อแสดงและวัดผลโฆษณา")]),
  ("terms","ข้อกำหนดการใช้งาน",[("การใช้งาน","ใช้ได้ฟรี ห้ามใช้เพื่อแอบอ้างเป็นผู้อื่น คุกคาม หรือหลบเลี่ยงกฎของเกม"),("ความรับผิด","ให้บริการตามสภาพ ผู้ใช้ต้องตรวจสอบกฎของเกมเอง เราไม่รับผิดชอบหากชื่อถูกปฏิเสธหรือบัญชีถูกดำเนินการ"),("เครื่องหมายการค้า","ชื่อเกมเป็นของเจ้าของแต่ละราย เว็บนี้ไม่ใช่เว็บทางการ")])]:
     page(f"/{p}/",f"{t} | NAMEFORGE",f"{t} ของเว็บไซต์ NAMEFORGE",hero(t,"")+"<article class='prose'>"+art(secs)+"</article>")
 def sel(i,label,opts): return f'<label class="set"><span>{label}</span><select id="{i}">'+"".join(f'<option value="{v}">{t}</option>' for v,t in opts)+'</select></label>'

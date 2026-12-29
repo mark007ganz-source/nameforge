@@ -19,6 +19,7 @@ li{position:relative;display:flex}.pick{flex:1;min-width:0;min-height:64px;paddi
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:8px}#grid button{font-size:1.2rem;padding:2px;min-height:48px}
 .check{display:inline-flex;gap:8px;align-items:center;min-height:40px;margin-right:12px}
 .ad{height:66px;margin:16px 0;border:1px dashed var(--line);text-align:center;color:var(--mute);font-size:.7rem;overflow:hidden}
+.ad.banner,.ad.native{height:auto;min-height:72px;border:0}.ad.banner iframe{display:block;margin:auto}
 details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
 footer{font-size:.8rem}footer nav{display:flex;flex-wrap:wrap;gap:2px 14px}
 #nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}

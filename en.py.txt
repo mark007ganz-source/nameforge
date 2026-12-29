@@ -44,7 +44,7 @@ for row in """ตัวอักษรพิเศษคืออะไร|What 
 ข้อจำกัด|Limits|We cannot guarantee any game will accept a name.
 ข้อความที่คุณพิมพ์|What you type|Processed on your device. History, favorites and settings stay in this browser. Delete them in Settings.
 ข้อมูลทางเทคนิค|Technical data|The host may log IP address and browser details.
-โฆษณาและคุกกี้|Ads and cookies|There are no ads or tracking cookies now. If AdSense is added, this page will be updated and consent requested as required.
+โฆษณาและคุกกี้|Ads and cookies|This site shows ads from a third-party ad network (bauval.org), which may use cookies and collect data such as your IP address and browser information to deliver and measure ads.
 การใช้งาน|Use|Free to use. Do not impersonate, harass or evade game rules.
 ความรับผิด|Liability|Provided as is. Check game rules yourself; we are not liable for rejected names or account actions.
 เครื่องหมายการค้า|Trademarks|Game names belong to their owners. This is not an official site.""".split("\n"):
