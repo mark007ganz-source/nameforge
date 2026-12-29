@@ -1,5 +1,5 @@
 import os,json,html
-SITE=os.environ.get("SITE","https://nameforge.vercel.app").rstrip("/")
+SITE=os.environ.get("SITE","https://nameforgeone.vercel.app").rstrip("/")
 NAV=[("/","หน้าแรก"),("/fancy-text/","ฟอนต์"),("/gaming-symbols/","สัญลักษณ์"),("/invisible-text/","ล่องหน"),("/settings/","ตั้งค่า")]
 def w(p,s):
     p="site/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w",encoding="utf-8").write(s)
@@ -16,11 +16,11 @@ def page(path,title,desc,body,faq=()):
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="index,follow"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/images/og.png"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/icons/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">
-<meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><link rel="icon" type="image/png" href="/icons/icon-180.png"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="stylesheet" href="/style.css"><script src="/en.js" defer></script><script src="/app.js" defer></script>{ld}</head><body>
+<meta name="author" content="Mark GanZ, GanZ Labs"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/icons/logo.svg"><link rel="icon" type="image/png" href="/icons/icon-180.png"><link rel="apple-touch-icon" href="/icons/icon-180.png"><link rel="stylesheet" href="/style.css"><script src="/en.js" defer></script><script src="/app.js" defer></script>{ld}</head><body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a><header><a class="logo" href="/"><i aria-hidden="true"></i>NAMEFORGE</a></header><nav id="nav">{links(NAV)}</nav>
 <main id="main">{body}{ad(4)}</main><footer><strong>NAMEFORGE</strong><p>Create your identity.</p><nav>{links(NAV+[("/privacy-policy/","Privacy Policy"),("/terms/","ข้อกำหนดการใช้งาน"),("/about/","เกี่ยวกับเรา")])}</nav>
 <nav>{links([("/free-fire-name/","ชื่อ Free Fire"),("/rov-name/","ชื่อ RoV"),("/roblox-name/","ชื่อ Roblox"),("/pubg-name/","ชื่อ PUBG")])}</nav>
-<small>© 2026 NAMEFORGE. เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง</small></footer><div id="toast" role="status" aria-live="polite"></div></body></html>''')
+<p>พัฒนาโดย Mark GanZ · <a href="https://github.com/mark007ganz-source/nameforge" rel="noopener">GitHub</a></p><small>© 2026 GanZ Labs (Mark GanZ). เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง</small></footer><div id="toast" role="status" aria-live="polite"></div></body></html>''')
 def tool(cat="All",deco=""):
     return f'''<section class="tool"><div class="bar"><div class="field"><input id="name" placeholder="พิมพ์ชื่อที่คุณต้องการ..." aria-label="ชื่อของคุณ" autocomplete="off" spellcheck="false"><button id="clear" aria-label="ล้าง">✕</button></div><div id="filters" class="chips" data-start="{cat}"></div></div>
 <div class="actions"><button id="random">สุ่มชื่อ</button><button id="all">คัดลอกทั้งหมด</button><button id="share">แชร์เว็บ</button></div><div id="recent" class="chips"></div><input id="search" type="search" placeholder="ค้นหาสไตล์ เช่น gothic, ดาว" aria-label="ค้นหาสไตล์"><p class="note">แตะที่ชื่อเพื่อคัดลอก แตะ ☆ เพื่อเก็บไว้บนสุด</p><ul id="results" data-deco="{deco}"></ul><button id="more" class="primary">ดูเพิ่ม</button><noscript>ต้องเปิด JavaScript เพื่อใช้เครื่องมือ</noscript></section>'''
@@ -47,7 +47,7 @@ page("/gaming-symbols/","สัญลักษณ์พิเศษสำหร�
  hero("Gaming Symbols","แตะเพื่อคัดลอก หรือเลือกหลายตัวพร้อมกัน")+SYM+ad(3)+"<article class='prose'>"+art([("ใช้สัญลักษณ์ชื่อแคลนอย่างไร","กำหนดกรอบหรือเครื่องหมายหนึ่งชุด เช่น 『TH』 ให้สมาชิกใช้ตรงกัน และทดสอบกับเกมก่อนประกาศให้ทั้งแคลนเปลี่ยน")])+"</article>")
 for slug,g,deco,secs in [("free-fire","Free Fire","亗,メ,乂,꧁",[FF,("แนวชื่อ Free Fire เท่ๆ","ชื่อสไตล์นักล่า เช่น SHADOW, เสือดำ หรือ VENOM เข้ากับกรอบ 亗 และ メ ได้ดี ช่องชื่อมีความยาวจำกัด สัญลักษณ์จึงกินพื้นที่ชื่อด้วย")]),("rov","RoV","♛,『,★,彡",[ROV,("ไอเดียตั้งชื่อ RoV","อิงตำแหน่งที่เล่น เช่น MageLuna สำหรับเมจ หรือ ป่าไว สำหรับฟาร์มป่า แล้วใส่กรอบ 『 』 ให้ดูเป็นทีม")]),("roblox","Roblox","♡,✿,☆,˚",[RBX,("แนวชื่อ Roblox เท่ๆ","สำหรับ Username ให้ใช้คำอังกฤษผสมกัน เช่น PixelFox_07 ส่วนสไตล์ด้านบนใช้ลองกับข้อความโปรไฟล์")]),("pubg","PUBG Mobile","乛,〆,×,么",[("วิธีใช้ชื่อใน PUBG Mobile","การเปลี่ยนชื่อโดยทั่วไปใช้บัตรเปลี่ยนชื่อ คัดลอกชื่อแล้ววางในช่องเปลี่ยนชื่อ ตรวจว่าทุกตัวแสดงครบก่อนยืนยัน"),("ชื่อสำหรับเล่นเป็นทีม","ใช้แท็กทีมสั้นๆ แล้วตามด้วยหน้าที่ เช่น TH乛Scout เพื่อให้สื่อสารง่ายระหว่างแมตช์")])]:
     page(f"/{slug}-name/",f"ชื่อ {g} เท่ๆ ตัวอักษรพิเศษ {g} | NAMEFORGE",f"สร้างชื่อ {g} พร้อมสัญลักษณ์ที่เข้ากับสไตล์เกม คัดลอกได้ทันที พร้อมคำแนะนำการใช้",hero(f"สร้างชื่อ {g}","พิมพ์ชื่อแล้วเลือกแบบที่ชอบ การรองรับขึ้นอยู่กับเกม")+tool("Gaming",deco)+ad(3)+"<article class='prose'>"+art(secs+[UNSUP])+"</article>")
-for p,t,secs in [("about","เกี่ยวกับ NAMEFORGE",[("เครื่องมือนี้ทำอะไร","NAMEFORGE ช่วยผู้เล่นเกมสร้างชื่อด้วยอักขระ Unicode และสัญลักษณ์ ทำงานในเบราว์เซอร์ ไม่ต้องมีบัญชี"),("ข้อจำกัด","เราไม่สามารถรับประกันว่าเกมใดจะยอมรับชื่อ เพราะกฎของเกมเปลี่ยนได้")]),
+for p,t,secs in [("about","เกี่ยวกับ NAMEFORGE",[("เครื่องมือนี้ทำอะไร","NAMEFORGE ช่วยผู้เล่นเกมสร้างชื่อด้วยอักขระ Unicode และสัญลักษณ์ ทำงานในเบราว์เซอร์ ไม่ต้องมีบัญชี"),("ผู้พัฒนา","NAMEFORGE เป็นผลงานของ GanZ Labs องค์กรอิสระที่ดำเนินการโดย Mark GanZ"),("ข้อจำกัด","เราไม่สามารถรับประกันว่าเกมใดจะยอมรับชื่อ เพราะกฎของเกมเปลี่ยนได้")]),
  ("privacy-policy","นโยบายความเป็นส่วนตัว",[("ข้อความที่คุณพิมพ์","ประมวลผลบนอุปกรณ์ของคุณเท่านั้น ประวัติการคัดลอก รายการโปรด และการตั้งค่าเก็บในเบราว์เซอร์นี้ ไม่ส่งออก ลบได้ในหน้าตั้งค่า"),("ข้อมูลทางเทคนิค","ผู้ให้บริการโฮสติ้งอาจบันทึก IP และข้อมูลเบราว์เซอร์ตามปกติ"),("โฆษณาและคุกกี้","ขณะนี้ยังไม่มีโฆษณาหรือคุกกี้ติดตามจากเว็บนี้ หากเพิ่ม Google AdSense จะปรับปรุงหน้านี้และขอความยินยอมตามที่กฎหมายกำหนด")]),
  ("terms","ข้อกำหนดการใช้งาน",[("การใช้งาน","ใช้ได้ฟรี ห้ามใช้เพื่อแอบอ้างเป็นผู้อื่น คุกคาม หรือหลบเลี่ยงกฎของเกม"),("ความรับผิด","ให้บริการตามสภาพ ผู้ใช้ต้องตรวจสอบกฎของเกมเอง เราไม่รับผิดชอบหากชื่อถูกปฏิเสธหรือบัญชีถูกดำเนินการ"),("เครื่องหมายการค้า","ชื่อเกมเป็นของเจ้าของแต่ละราย เว็บนี้ไม่ใช่เว็บทางการ")])]:
     page(f"/{p}/",f"{t} | NAMEFORGE",f"{t} ของเว็บไซต์ NAMEFORGE",hero(t,"")+"<article class='prose'>"+art(secs)+"</article>")
@@ -59,3 +59,14 @@ paths=["/settings/","/","/fancy-text/","/invisible-text/","/gaming-symbols/","/f
 w("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{p}</loc></url>" for p in paths)+"</urlset>")
 w("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 w("vercel.json",json.dumps({"trailingSlash":True,"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}))
+
+import hashlib,glob
+files=sorted(f for f in glob.glob("site/**/*",recursive=True) if os.path.isfile(f) and (f.endswith(("index.html",".css",".js",".svg",".png",".webmanifest"))) and not f.endswith("sw.js"))
+ver=hashlib.md5(b"".join(open(f,"rb").read() for f in files)).hexdigest()[:8]
+urls=["/"+f[5:].removesuffix("index.html") for f in files]
+w("sw.js",f"""const C='nf-{ver}',A={json.dumps(urls)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('nf-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(res=>{{if(res.ok){{const copy=res.clone();e.waitUntil(caches.open(C).then(c=>c.put(r,copy)))}}return res}}).catch(()=>caches.match(r,{{ignoreSearch:true}}).then(m=>m||(r.mode==='navigate'?caches.match('/'):Response.error()))))}});
+""")

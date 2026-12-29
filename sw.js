@@ -1,0 +1,5 @@
+const C='nf-bc1bd8e4',A=["/about/", "/app.js", "/en.js", "/fancy-text/", "/free-fire-name/", "/gaming-symbols/", "/icons/icon-180.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/logo.svg", "/icons/mark.svg", "/images/og.png", "/", "/invisible-text/", "/manifest.webmanifest", "/privacy-policy/", "/pubg-name/", "/roblox-name/", "/rov-name/", "/settings/", "/style.css", "/terms/"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('nf-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(res=>{if(res.ok){const copy=res.clone();e.waitUntil(caches.open(C).then(c=>c.put(r,copy)))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('/'):Response.error()))))});

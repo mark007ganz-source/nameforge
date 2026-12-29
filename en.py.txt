@@ -15,7 +15,7 @@ EN.update({
 "U+2800 Braille Blank ช่องว่างหนึ่งช่อง":"U+2800 Braille Blank, one space",
 "U+3164 Hangul Filler 3 ตัว ช่องว่างกว้าง":"3 × U+3164 Hangul Filler, wide space",
 "เว็บไซต์เครื่องมืออิสระ":"Independent tool",
-"© 2026 NAMEFORGE. เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง":"© 2026 NAMEFORGE. An independent tool, not affiliated with any game or developer mentioned.",
+"© 2026 GanZ Labs (Mark GanZ). เว็บไซต์เครื่องมืออิสระ ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับเกมหรือบริษัทผู้พัฒนาเกมที่กล่าวถึง":"© 2026 GanZ Labs (Mark GanZ). An independent tool, not affiliated with any game or developer mentioned.",
 "พิมพ์ชื่อแล้วเลือกแบบที่ชอบ การรองรับขึ้นอยู่กับเกม":"Type a name and pick a style. Support depends on the game."})
 for g in ["Free Fire","RoV","Roblox","PUBG Mobile"]: EN[f"สร้างชื่อ {g}"]=f"{g} name maker"
 def tr(key,head,body):
@@ -50,3 +50,7 @@ for row in """ตัวอักษรพิเศษคืออะไร|What 
 เครื่องหมายการค้า|Trademarks|Game names belong to their owners. This is not an official site.""".split("\n"):
     tr(*row.split("|"))
 EN["ค้นหาสไตล์ เช่น gothic, ดาว"]="Search styles, e.g. gothic"
+
+EN["พัฒนาโดย Mark GanZ ·"]="Developed by Mark GanZ ·"
+EN["ผู้พัฒนา"]="Developer"
+EN["NAMEFORGE เป็นผลงานของ GanZ Labs องค์กรอิสระที่ดำเนินการโดย Mark GanZ"]="NAMEFORGE is made by GanZ Labs, an independent one-person organization run by Mark GanZ."

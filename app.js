@@ -92,3 +92,4 @@ if($('#grid')){
  $('#scopy').onclick=e=>picked.length?copy(picked.join(''),e.target):toast('ยังไม่ได้เลือกสัญลักษณ์');
  render();
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
