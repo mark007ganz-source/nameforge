@@ -1,0 +1,47 @@
+:root{--ink:#0e1730;--panel:#17233f;--line:#ffffff1f;--coral:#ff5a7a;--sky:#5ae0ff;--mute:#a9b6d3}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:var(--ink);color:#fff;font:15px/1.4 system-ui,"Noto Sans Thai",sans-serif;touch-action:none}
+#c{display:block;width:100vw;height:100dvh}[hidden]{display:none!important}
+button{font:inherit;color:#fff;background:#0e1730b8;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;touch-action:none}
+button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--sky)}
+
+#menu{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(16px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) 20px max(6vw,env(safe-area-inset-left));background:linear-gradient(90deg,#0e1730f5 30%,#0e173055)}
+#menu button{touch-action:pan-y}
+h1{margin:0;font-size:clamp(34px,12vh,76px);line-height:1.1;letter-spacing:-.02em;width:max-content;border-bottom:5px solid var(--coral)}
+#msg{color:var(--mute);margin:8px 0 14px}
+#list{display:flex;flex-direction:column;gap:8px;width:min(280px,100%)}
+#list>button{text-align:left;font-size:17px;background:var(--panel)}
+#list>button.main{background:var(--coral);border-color:var(--coral);color:var(--ink);font-weight:700}
+
+#menu.settings{background:#0e1730f7}
+.settings h1,.settings #msg{display:none}
+.settings #list{width:min(760px,100%);margin:auto;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--ink);padding:4px 0}
+.top h2{margin:0;font-size:24px}
+section{background:var(--panel);border-radius:16px;padding:6px 16px}
+h3{margin:10px 0 2px;font-size:14px;color:var(--sky)}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.seg{display:flex;background:var(--ink);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;min-width:64px;min-height:38px;padding:4px 10px;color:var(--mute);border-radius:9px}
+.seg button.on{background:var(--coral);color:var(--ink);font-weight:700}
+
+#info{position:fixed;top:10px;left:max(14px,env(safe-area-inset-left));background:#0e1730b8;border-left:4px solid var(--coral);border-radius:8px;padding:7px 14px;white-space:pre}
+#pause{position:fixed;top:8px;right:max(14px,env(safe-area-inset-right));width:46px;font-weight:700}
+#hud canvas{position:fixed;top:62px;right:max(14px,env(safe-area-inset-right));width:clamp(90px,26vh,130px);height:clamp(90px,26vh,130px);border-radius:50%;border:2px solid #fff8;pointer-events:none}
+#joy{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:22px;width:130px;height:130px;border-radius:50%;background:#0e173066;border:2px solid #fff5}
+#joy i{position:absolute;left:38px;top:38px;width:50px;height:50px;border-radius:50%;background:#fffd}
+#acts{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:20px;display:flex;gap:10px;align-items:flex-end}
+#acts button{width:66px;height:66px;border-radius:50%;padding:0;font-size:13px}
+#acts #jump{width:80px;height:80px;border:2px solid var(--coral)}
+#acts #use{background:var(--sky);color:var(--ink);font-weight:700}
+#talk{position:fixed;left:50%;top:14%;transform:translateX(-50%);width:min(420px,56vw);background:#fff;color:var(--ink);padding:12px 16px;border-radius:14px;text-align:center}
+#rotate{display:none;position:fixed;inset:0;background:var(--ink);place-content:center;text-align:center;font-size:22px}
+@media(orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
+#cine{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;z-index:2}
+#cine i{height:11vh;background:#000}#cine p{margin:auto 16px 8px;font-size:20px;text-shadow:0 2px 6px #000}
+#acts #fire{background:var(--coral);width:80px;height:80px;font-weight:700}
+#hud canvas{pointer-events:auto}
+#bigmap{position:fixed;inset:0;z-index:3}#bigmap canvas{width:100%;height:100%}
+#bigmap div{position:absolute;right:max(14px,env(safe-area-inset-right));top:12px;display:flex;flex-direction:column;gap:8px}
+#cross{position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:2px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 4px #000}
+#cross::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--coral)}
